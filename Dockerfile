@@ -3,9 +3,15 @@ FROM python:3.12-slim-bookworm AS builder
 
 WORKDIR /build
 
-COPY requirements-dev.txt .
+# INSTALL_DEV=true (test image only) also builds pytest and ruff
+ARG INSTALL_DEV=false
+
+COPY requirements.txt requirements-dev.txt ./
 RUN pip install --upgrade pip && \
-    pip wheel --no-cache-dir --wheel-dir /build/wheels -r requirements-dev.txt
+    pip wheel --no-cache-dir --wheel-dir /build/wheels -r requirements-dev.txt && \
+    if [ "$INSTALL_DEV" = "true" ]; then \
+        pip wheel --no-cache-dir --wheel-dir /build/wheels -r requirements.txt; \
+    fi
 
 
 # ---------- Stage 2: final runtime image ----------

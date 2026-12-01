@@ -6,6 +6,7 @@ venv/
 
 # Secrets and local settings
 .env
+.env.test
 
 # OS / editor
 .DS_Store

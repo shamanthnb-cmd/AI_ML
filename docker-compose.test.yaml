@@ -1,0 +1,19 @@
+# Test configuration, kept separate from development.
+#   docker compose -f docker-compose.test.yaml run --rm tests
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_DEV: "true"
+    image: team1-ai-service:test
+    env_file:
+      - .env.test
+    volumes:
+      - ./models:/app/models:ro
+      - ./tests:/app/tests:ro
+      - ./src:/app/src:ro
+      - ./.env.example:/app/.env.example:ro
+      - ./pytest.ini:/app/pytest.ini:ro
+    command: pytest
